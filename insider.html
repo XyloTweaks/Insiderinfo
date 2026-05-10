@@ -1,0 +1,1311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Otaku-Insider Community</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Linux+Libertine:ital,wght@0,400;0,700;1,400&family=Open+Sans:wght@400;600;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #ffffff;
+  --page-bg: #f8f9fa;
+  --ink: #202122;
+  --ink-soft: #54595d;
+  --muted: #72777d;
+  --border: #a2a9b1;
+  --border-soft: #c8ccd1;
+  --border-faint: #eaecf0;
+  --bar: #5b6fbe;
+  --bar-2: #4a5fb0;
+  --bar-dark: #3a4d99;
+  --bar-text: #ffffff;
+  --panel-tint: #eaeefb;
+  --panel-border: #b8c0e0;
+  --link: #0645ad;
+  --link-visited: #0b0080;
+  --accent: #c84d3a;
+  --gold: #b88a2a;
+}
+* { box-sizing: border-box; }
+html, body {
+  margin: 0; padding: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Open Sans', sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+  -webkit-text-size-adjust: 100%;
+}
+a { color: var(--link); text-decoration: none; }
+a:hover { text-decoration: underline; }
+a:visited { color: var(--link-visited); }
+button { font-family: inherit; cursor: pointer; }
+
+.top-bar {
+  border-bottom: 1px solid var(--border-faint);
+  padding: 6px 16px;
+  font-size: 12.5px;
+  display: flex; align-items: center; gap: 14px;
+  flex-wrap: wrap;
+}
+.top-bar .lang {
+  margin-right: auto; color: var(--ink-soft);
+  display: inline-flex; align-items: center; gap: 4px;
+}
+.top-bar .lang .glyph {
+  font-family: 'Linux Libertine', serif; font-style: italic; font-size: 14px;
+  color: var(--ink);
+}
+.top-bar a {
+  color: var(--link); cursor: pointer;
+  font-size: 12.5px;
+}
+.top-bar a:hover { text-decoration: underline; }
+.top-bar .user-state {
+  color: var(--muted); font-size: 12.5px;
+}
+
+.tab-strip {
+  border-bottom: 1px solid var(--border);
+  padding: 0 16px;
+  display: flex; justify-content: space-between; align-items: flex-end;
+  gap: 10px; flex-wrap: wrap;
+  background: var(--bg);
+}
+.tabs-left, .tabs-right { display: flex; gap: 0; flex-wrap: wrap; }
+.tab {
+  padding: 8px 14px;
+  font-size: 13px;
+  border: 1px solid var(--border-soft);
+  border-bottom: none;
+  background: var(--page-bg);
+  color: var(--link);
+  margin-bottom: -1px;
+  font-weight: 400;
+}
+.tab.active {
+  background: var(--bg);
+  color: var(--ink);
+  font-weight: 600;
+  border-bottom: 1px solid var(--bg);
+}
+.tab:hover:not(.active) { background: #f0f1f5; }
+.search-box {
+  display: flex; align-items: center;
+  border: 1px solid var(--border-soft);
+  background: var(--bg);
+  height: 32px;
+  margin-bottom: 4px;
+}
+.search-box input {
+  border: none; outline: none; padding: 0 10px;
+  font-family: inherit; font-size: 13px;
+  width: 220px; max-width: 40vw; background: transparent;
+  color: var(--ink);
+}
+.search-box button {
+  width: 36px; height: 32px;
+  background: #f0f1f5; border: none; border-left: 1px solid var(--border-soft);
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+.sidebar {
+  padding: 18px 12px 40px 14px;
+  border-right: 1px solid var(--border-faint);
+  background: var(--bg);
+}
+.sidebar .mascot {
+  width: 100%; aspect-ratio: 1/1;
+  background: linear-gradient(160deg, #ffffff 0%, #f4f4ee 100%);
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 18px;
+  border: 1px solid var(--border-faint);
+  overflow: hidden;
+}
+.sidebar .mascot svg { width: 92%; height: 92%; }
+
+.sidebar h4 {
+  font-family: 'Linux Libertine', serif;
+  font-size: 13px; font-weight: 400; font-style: italic;
+  margin: 12px 0 4px 0;
+}
+.sidebar ul { list-style: none; padding: 0; margin: 0 0 10px 0; }
+.sidebar li { padding: 1px 0; font-size: 13px; }
+.sidebar .accordion {
+  user-select: none;
+  display: flex; align-items: center; gap: 5px;
+  font-family: 'Linux Libertine', serif; font-style: italic;
+  font-size: 13.5px; color: var(--ink);
+  padding: 3px 0;
+  border: none; background: none; width: 100%; text-align: left;
+}
+.sidebar .accordion::before {
+  content: "▾"; font-size: 9px; color: var(--ink-soft);
+  transition: transform 0.15s;
+  transform: rotate(-90deg);
+}
+.sidebar .accordion.open::before { transform: rotate(0deg); }
+.sidebar .acc-content { display: none; padding-left: 14px; }
+.sidebar .acc-content.open { display: block; }
+.sidebar .acc-content li { padding: 1px 0; font-size: 12.5px; }
+
+.mobile-menu-btn {
+  display: none;
+  position: fixed; bottom: 16px; right: 16px;
+  background: var(--bar); color: white;
+  border: 1px solid var(--bar-dark);
+  padding: 12px 16px;
+  font-size: 14px; font-weight: 600;
+  z-index: 50;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+.sidebar-backdrop {
+  display: none; position: fixed; inset: 0;
+  background: rgba(0,0,0,0.4); z-index: 40;
+}
+
+.main { padding: 18px 22px 40px 22px; min-width: 0; }
+
+.page-title-bar {
+  background: var(--panel-tint);
+  border: 1px solid var(--panel-border);
+  text-align: center;
+  padding: 9px 12px;
+  margin-bottom: 14px;
+}
+.page-title-bar h1 {
+  margin: 0;
+  font-family: 'Linux Libertine', serif;
+  font-weight: 400;
+  font-size: 22px;
+  color: var(--ink);
+}
+
+.content-grid {
+  display: grid;
+  grid-template-columns: 1fr 280px;
+  gap: 14px;
+  align-items: start;
+}
+
+.panel {
+  border: 1px solid var(--panel-border);
+  background: var(--bg);
+  margin-bottom: 14px;
+}
+.panel-header {
+  background: var(--bar);
+  color: var(--bar-text);
+  text-align: center;
+  font-weight: 600;
+  font-size: 14px;
+  padding: 6px 12px;
+}
+.panel-body { padding: 12px 14px; background: var(--bg); }
+.panel-body > p { margin: 0 0 10px 0; }
+.panel-body > p:last-child { margin-bottom: 0; }
+
+.about-with-chibi { display: flex; gap: 12px; align-items: flex-start; }
+.about-with-chibi .text { flex: 1; min-width: 0; }
+.single-mascot {
+  width: 200px; flex-shrink: 0;
+  display: flex; justify-content: center;
+}
+.single-mascot img { width: 100%; height: auto; border-radius: 8px; }
+
+.big-links {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  padding: 22px 12px;
+  text-align: center;
+}
+.big-links a {
+  font-family: 'Linux Libertine', serif;
+  font-size: 22px;
+  color: var(--link);
+  line-height: 1.2;
+}
+
+.sub-panel {
+  border: 1px solid var(--panel-border);
+  background: var(--panel-tint);
+  padding: 11px 14px;
+  margin-bottom: 12px;
+}
+.sub-panel:last-child { margin-bottom: 0; }
+.sub-panel-head {
+  display: flex; justify-content: space-between; align-items: baseline;
+  margin-bottom: 6px; gap: 10px; flex-wrap: wrap;
+}
+.sub-panel-title {
+  font-weight: 700; font-size: 14.5px;
+}
+.sub-panel-date {
+  color: var(--muted); font-size: 12.5px;
+  font-family: 'JetBrains Mono', monospace;
+  white-space: nowrap;
+}
+.sub-panel-body { font-size: 13.5px; }
+
+.rail .panel-body { font-size: 13px; padding: 11px 14px; }
+.rail ul { list-style: disc; padding-left: 18px; margin: 6px 0; }
+.rail li { padding: 1px 0; }
+.lang-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 6px 14px;
+  padding: 4px 0;
+}
+.lang-grid a { text-align: center; padding: 2px 0; }
+
+.disclaimer-text { font-size: 13px; }
+.disclaimer-rule {
+  border-top: 1px solid var(--border-faint);
+  margin-top: 10px; padding-top: 10px; font-weight: 600;
+}
+.disclaimer-rule em { font-style: italic; }
+
+.site-footer {
+  border-top: 1px solid var(--border-faint);
+  margin-top: 30px; padding: 14px 24px 30px;
+  font-size: 12px; color: var(--muted);
+  text-align: center;
+}
+.site-footer a { margin: 0 6px; color: var(--link); }
+
+.post-image {
+  display: block; width: 100%;
+  margin-top: 10px;
+  border: 1px solid var(--border-faint);
+}
+
+.modal-backdrop {
+  display: none; position: fixed; inset: 0;
+  background: rgba(0,0,0,0.45); z-index: 100;
+  align-items: center; justify-content: center;
+  padding: 20px;
+}
+.modal-backdrop.show { display: flex; }
+.modal {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  width: 100%; max-width: 420px;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.18);
+  max-height: 90vh; overflow-y: auto;
+}
+.modal-header {
+  background: var(--bar);
+  color: var(--bar-text);
+  padding: 9px 14px;
+  font-weight: 600;
+  display: flex; justify-content: space-between; align-items: center;
+}
+.modal-header .x { cursor: pointer; font-size: 18px; padding: 0 4px; }
+.modal-body { padding: 16px 18px; }
+.modal-tabs { display: flex; border-bottom: 1px solid var(--border-faint); margin-bottom: 14px; }
+.modal-tab {
+  flex: 1; text-align: center; padding: 8px 0;
+  cursor: pointer; font-size: 13px; color: var(--muted);
+  border-bottom: 2px solid transparent;
+}
+.modal-tab.active { color: var(--ink); border-bottom-color: var(--bar); font-weight: 600; }
+
+.field { margin-bottom: 12px; }
+.field label {
+  display: block; font-size: 12px; color: var(--ink-soft);
+  margin-bottom: 4px; font-weight: 600;
+}
+.field input, .field textarea, .field select {
+  width: 100%; padding: 7px 10px;
+  border: 1px solid var(--border-soft);
+  font-family: inherit; font-size: 13.5px;
+  background: var(--bg); outline: none; color: var(--ink);
+}
+.field input:focus, .field textarea:focus, .field select:focus {
+  border-color: var(--bar);
+}
+.field textarea { resize: vertical; min-height: 80px; }
+
+.btn {
+  background: var(--bar);
+  color: white; border: 1px solid var(--bar-dark);
+  padding: 7px 16px; font-size: 13px;
+  font-weight: 600;
+}
+.btn:hover { background: var(--bar-dark); }
+.btn.secondary {
+  background: #f0f1f5; color: var(--ink);
+  border: 1px solid var(--border-soft);
+}
+.btn.secondary:hover { background: #e6e7eb; }
+.btn.danger { background: var(--accent); border-color: #8a2e22; }
+.btn.danger:hover { background: #a83a2a; }
+.btn.small { padding: 4px 10px; font-size: 12px; }
+
+.notice {
+  padding: 9px 12px; margin-bottom: 12px;
+  border: 1px solid; font-size: 13px;
+}
+.notice.info { background: #eef2ff; border-color: #c8cce8; color: #2a3a99; }
+.notice.warn { background: #fff5e0; border-color: #d8c08a; color: #7a5a10; }
+.notice.error { background: #fde8e4; border-color: #d8a8a0; color: #8a2a20; }
+.notice.ok { background: #e8f4e0; border-color: #a8c890; color: #3a6a20; }
+
+.table-wrap { overflow-x: auto; }
+.admin-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.admin-table th, .admin-table td {
+  border: 1px solid var(--border-faint); padding: 7px 10px; text-align: left;
+  vertical-align: top;
+}
+.admin-table th { background: var(--panel-tint); font-weight: 600; }
+.admin-table .actions { white-space: nowrap; }
+
+.status-pill {
+  display: inline-block; padding: 2px 8px; font-size: 11px;
+  font-weight: 600; border: 1px solid;
+}
+.status-pill.pending { background: #fff5e0; color: #7a5a10; border-color: #d8c08a; }
+.status-pill.approved { background: #e8f4e0; color: #3a6a20; border-color: #a8c890; }
+.status-pill.rejected { background: #fde8e4; color: #8a2a20; border-color: #d8a8a0; }
+.status-pill.dev { background: #fde8a4; color: #6a4a10; border-color: #c8a850; }
+
+.tag-badge {
+  display: inline-block; padding: 2px 8px; font-size: 11px;
+  background: var(--gold); color: white; font-weight: 700;
+  margin-left: 6px; vertical-align: middle;
+}
+.tag-badge.scoop { background: var(--accent); }
+.tag-badge.leak { background: #6a3a99; }
+.tag-badge.official { background: var(--bar); }
+
+.settings-row {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 11px 0; border-bottom: 1px solid var(--border-faint);
+  gap: 14px; flex-wrap: wrap;
+}
+.settings-row:last-child { border-bottom: none; }
+.settings-row-label { font-weight: 600; }
+.settings-row-desc { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+
+.toggle {
+  width: 42px; height: 22px; background: #d0d0c0;
+  border: 1px solid var(--border-soft); position: relative;
+  flex-shrink: 0; cursor: pointer;
+}
+.toggle::after {
+  content: ""; position: absolute; top: 1px; left: 1px;
+  width: 18px; height: 18px; background: white;
+  border: 1px solid var(--border-soft); transition: left 0.15s;
+}
+.toggle.on { background: var(--bar); border-color: var(--bar-dark); }
+.toggle.on::after { left: 21px; border-color: var(--bar-dark); }
+
+.empty {
+  text-align: center; padding: 24px 12px;
+  color: var(--muted); font-style: italic;
+  font-family: 'Linux Libertine', serif; font-size: 15px;
+}
+
+.compose-bar {
+  display: flex; gap: 8px; flex-wrap: wrap; align-items: center;
+  margin-bottom: 12px; padding: 10px;
+  background: var(--panel-tint); border: 1px solid var(--panel-border);
+}
+.image-preview-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.image-preview-list .ip-item {
+  position: relative; width: 90px; height: 60px; overflow: hidden;
+  border: 1px solid var(--border-soft);
+}
+.image-preview-list img { width: 100%; height: 100%; object-fit: cover; }
+.image-preview-list .ip-x {
+  position: absolute; top: 2px; right: 2px;
+  background: rgba(0,0,0,0.7); color: white;
+  width: 18px; height: 18px; line-height: 16px; text-align: center;
+  font-size: 13px; cursor: pointer;
+}
+
+.loading {
+  text-align: center; padding: 40px; color: var(--muted); font-style: italic;
+  font-family: 'Linux Libertine', serif;
+}
+.spinner {
+  display: inline-block; width: 14px; height: 14px;
+  border: 2px solid var(--border-soft); border-top-color: var(--bar);
+  border-radius: 50%; animation: spin 0.8s linear infinite;
+  vertical-align: middle; margin-right: 6px;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.powered-by {
+  text-align: right; padding: 8px 18px; font-size: 11px; color: var(--muted);
+  font-family: 'Linux Libertine', serif; font-style: italic;
+}
+
+@media (max-width: 900px) {
+  .layout { grid-template-columns: 1fr; }
+  .sidebar {
+    position: fixed; top: 0; left: -260px;
+    width: 240px; height: 100vh; z-index: 45;
+    background: var(--bg); border-right: 1px solid var(--border);
+    overflow-y: auto;
+    transition: left 0.25s ease;
+    box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+  }
+  .sidebar.open { left: 0; }
+  .sidebar-backdrop.show { display: block; }
+  .mobile-menu-btn { display: block; }
+  .content-grid { grid-template-columns: 1fr; }
+  .main { padding: 14px 14px 80px 14px; }
+  .top-bar { padding: 5px 12px; gap: 10px; font-size: 12px; }
+  .tab-strip { padding: 0 12px; }
+  .tab { padding: 7px 10px; font-size: 12.5px; }
+  .search-box input { width: 140px; }
+  .page-title-bar h1 { font-size: 19px; }
+  .big-links { grid-template-columns: 1fr; gap: 10px; padding: 16px 8px; }
+  .big-links a { font-size: 19px; }
+  .about-with-chibi { flex-direction: column; align-items: center; }
+  .single-mascot { width: 100%; }
+  .powered-by { text-align: center; }
+}
+@media (max-width: 480px) {
+  .top-bar { font-size: 11.5px; }
+  .top-bar a { font-size: 11.5px; }
+  .tabs-right .tab { padding: 6px 8px; font-size: 11.5px; }
+  .search-box { height: 28px; }
+  .search-box button { width: 30px; height: 28px; }
+}
+</style>
+</head>
+<body>
+
+<div class="top-bar">
+  <div class="lang"><span class="glyph">文A</span> English</div>
+  <span class="user-state" id="userState">Not logged in</span>
+  <a href="#" id="navTalk">Talk</a>
+  <a href="#" id="navContrib">Contributions</a>
+  <a href="#" id="navSignup" onclick="openAuth('signup'); return false;">Apply for access</a>
+  <a href="#" id="navLogin" onclick="openAuth('login'); return false;">Log in</a>
+  <a href="#" id="navLogout" style="display:none" onclick="doLogout(); return false;">Log out</a>
+</div>
+
+<div class="tab-strip">
+  <div class="tabs-left">
+    <div class="tab active" data-page="main">Main Page</div>
+    <div class="tab" data-page="discussion">Discussion</div>
+  </div>
+  <div class="tabs-right">
+    <div class="tab" data-page="main">Read</div>
+    <div class="tab" data-page="announcements">Announcements</div>
+    <div class="tab" data-page="settings">Settings</div>
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="Search Otaku-Insider" />
+      <button onclick="doSearch()">🔍</button>
+    </div>
+  </div>
+</div>
+
+<div class="layout">
+  <div class="sidebar-backdrop" id="sbBackdrop" onclick="toggleSidebar(false)"></div>
+
+  <aside class="sidebar" id="sidebar">
+    <div class="mascot" aria-hidden="true">
+      <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="100" cy="100" r="98" fill="#fdfaf3"/>
+        <g>
+          <path d="M50 70 L62 35 L78 72 Z" fill="#f0e9d8" stroke="#3a3a3a" stroke-width="1.5" stroke-linejoin="round"/>
+          <path d="M122 72 L138 35 L150 70 Z" fill="#f0e9d8" stroke="#3a3a3a" stroke-width="1.5" stroke-linejoin="round"/>
+          <path d="M56 65 L63 45 L72 68 Z" fill="#f5b8c4"/>
+          <path d="M128 68 L137 45 L144 65 Z" fill="#f5b8c4"/>
+        </g>
+        <path d="M98 30 Q104 12 112 22 Q108 30 100 32 Z" fill="#e8e0cd" stroke="#3a3a3a" stroke-width="1.2"/>
+        <path d="M40 95 Q40 65 70 55 Q100 45 130 55 Q160 65 160 95 L160 130 L40 130 Z" fill="#f0e9d8" stroke="#3a3a3a" stroke-width="1.5"/>
+        <ellipse cx="100" cy="105" rx="44" ry="44" fill="#fdf3ec" stroke="#3a3a3a" stroke-width="1.5"/>
+        <path d="M58 95 Q70 75 86 80 Q88 95 80 105 Q68 100 58 95 Z" fill="#f0e9d8" stroke="#3a3a3a" stroke-width="1.2"/>
+        <path d="M142 95 Q130 75 114 80 Q112 95 120 105 Q132 100 142 95 Z" fill="#f0e9d8" stroke="#3a3a3a" stroke-width="1.2"/>
+        <path d="M76 108 Q82 102 88 108" fill="none" stroke="#1a1a1a" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M112 108 Q118 102 124 108" fill="none" stroke="#1a1a1a" stroke-width="2.5" stroke-linecap="round"/>
+        <ellipse cx="80" cy="122" rx="6" ry="3" fill="#f5b8c4" opacity="0.7"/>
+        <ellipse cx="120" cy="122" rx="6" ry="3" fill="#f5b8c4" opacity="0.7"/>
+        <path d="M94 128 Q100 134 106 128" fill="none" stroke="#1a1a1a" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M75 152 Q100 160 125 152 L130 168 L70 168 Z" fill="#ffffff" stroke="#3a3a3a" stroke-width="1.2"/>
+        <path d="M88 158 L100 152 L112 158 L108 168 L92 168 Z" fill="#c84d3a" stroke="#3a3a3a" stroke-width="1.2"/>
+        <circle cx="100" cy="160" r="2" fill="#fdf3ec"/>
+      </svg>
+    </div>
+
+    <ul>
+      <li><a href="#">Charter of Guidance</a></li>
+      <li><a href="#">Project Presentation</a></li>
+      <li><a href="#">Recent Changes</a></li>
+      <li><a href="#">Categories</a></li>
+    </ul>
+    <button class="accordion open" onclick="toggleAcc(this)">Quick Links</button>
+    <ul class="acc-content open">
+      <li><a href="#">About Otaku-Insider</a></li>
+      <li><a href="#">Getting Started</a></li>
+      <li><a href="#">Rules &amp; Guidelines</a></li>
+      <li><a href="#">IRC: #otaku-insider</a></li>
+      <li><a href="#">Discord server</a></li>
+    </ul>
+    <button class="accordion" onclick="toggleAcc(this)">Annex</button>
+    <ul class="acc-content"><li><a href="#">Production Notes</a></li><li><a href="#">Studio Watch</a></li></ul>
+    <button class="accordion" onclick="toggleAcc(this)">Network</button>
+    <ul class="acc-content"><li><a href="#">Affiliate Sites</a></li></ul>
+    <button class="accordion" onclick="toggleAcc(this)">Completed Series</button>
+    <ul class="acc-content"><li><a href="#">Archive</a></li></ul>
+    <button class="accordion" onclick="toggleAcc(this)">One-shots</button>
+    <ul class="acc-content"><li><a href="#">View list</a></li></ul>
+    <button class="accordion" onclick="toggleAcc(this)">Up-to-Date (Within 1 Volume)</button>
+    <ul class="acc-content"><li><a href="#">View list</a></li></ul>
+    <button class="accordion" onclick="toggleAcc(this)">Regularly Updated</button>
+    <ul class="acc-content"><li><a href="#">View list</a></li></ul>
+    <button class="accordion" onclick="toggleAcc(this)">Visual Novels</button>
+    <ul class="acc-content"><li><a href="#">View list</a></li></ul>
+    <button class="accordion" onclick="toggleAcc(this)">Original Light Novels</button>
+    <ul class="acc-content"><li><a href="#">View list</a></li></ul>
+    <button class="accordion" onclick="toggleAcc(this)">Tools</button>
+    <ul class="acc-content"><li><a href="#">View list</a></li></ul>
+  </aside>
+
+  <main class="main" id="mainContent"></main>
+</div>
+
+<button class="mobile-menu-btn" onclick="toggleSidebar(true)">☰ Menu</button>
+<div class="powered-by">Otaku-Insider · Powered by sharp-edged enthusiasm</div>
+
+<div class="modal-backdrop" id="authModal">
+  <div class="modal">
+    <div class="modal-header">
+      <span id="authTitle">Log in</span>
+      <span class="x" onclick="closeAuth()">×</span>
+    </div>
+    <div class="modal-body">
+      <div class="modal-tabs">
+        <div class="modal-tab active" data-mode="login" onclick="switchAuthTab('login')">Log in</div>
+        <div class="modal-tab" data-mode="signup" onclick="switchAuthTab('signup')">Apply</div>
+      </div>
+      <div id="authMsg"></div>
+      <div id="loginForm">
+        <div class="field"><label>Email</label><input type="email" id="loginEmail" placeholder="you@example.com" autocomplete="email" /></div>
+        <div class="field"><label>Password</label><input type="password" id="loginPass" placeholder="••••••••" autocomplete="current-password" /></div>
+        <button class="btn" onclick="doLogin()">Log in</button>
+      </div>
+      <div id="signupForm" style="display:none">
+        <div class="notice info">Membership is approval-only. Submit your application below; the admin will review and approve before you can log in.</div>
+        <div class="field"><label>Username</label><input type="text" id="suUsername" placeholder="Your handle" /></div>
+        <div class="field"><label>Email</label><input type="email" id="suEmail" placeholder="you@example.com" /></div>
+        <div class="field"><label>Password</label><input type="password" id="suPass" placeholder="At least 6 characters" /></div>
+        <div class="field"><label>Why do you want access?</label><textarea id="suReason" placeholder="A brief note about who you are and why you want in..."></textarea></div>
+        <button class="btn" onclick="doSignup()">Submit application</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const DEV_EMAIL = "lukabeluskov@gmail.com";
+const DEV_PASS = "pass4321";
+const DEV_USERNAME = "Luka";
+
+let session = null;
+try { session = JSON.parse(sessionStorage.getItem("oi_session") || "null"); } catch {}
+let currentPage = "main";
+let pendingImages = [];
+
+/* Storage with LocalStorage fallback to ensure dev account setup works properly */
+async function sGet(key) {
+  try {
+    if (window.storage) {
+        const r = await window.storage.get(key, true); 
+        return r ? JSON.parse(r.value) : null;
+    }
+    return JSON.parse(localStorage.getItem(key));
+  } catch { return null; }
+}
+
+async function sSet(key, val) {
+  try { 
+      if (window.storage) {
+          await window.storage.set(key, JSON.stringify(val), true); 
+          return true; 
+      }
+      localStorage.setItem(key, JSON.stringify(val));
+      return true;
+  } catch (e) { console.error(e); return false; }
+}
+
+async function sDel(key) { 
+    try { 
+        if (window.storage) { await window.storage.delete(key, true); }
+        else { localStorage.removeItem(key); }
+    } catch {} 
+}
+
+async function sList(prefix) {
+  try { 
+      if (window.storage) {
+          const r = await window.storage.list(prefix, true); 
+          return r ? r.keys : []; 
+      }
+      const keys = [];
+      for (let i = 0; i < localStorage.length; i++) {
+          const k = localStorage.key(i);
+          if (k.startsWith(prefix)) keys.push(k);
+      }
+      return keys;
+  } catch { return []; }
+}
+
+async function hashEmail(email) {
+  const norm = String(email).trim().toLowerCase();
+  const enc = new TextEncoder().encode(norm);
+  if (window.crypto?.subtle) {
+    const buf = await crypto.subtle.digest("SHA-256", enc);
+    return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2,"0")).join("").slice(0, 24);
+  }
+  let h = 5381;
+  for (let i = 0; i < norm.length; i++) h = ((h << 5) + h + norm.charCodeAt(i)) | 0;
+  return ("h" + Math.abs(h).toString(36)).padEnd(8, "0");
+}
+async function userKey(email) { return "oi_user_" + (await hashEmail(email)); }
+
+async function ensureDevAccount() {
+  const k = await userKey(DEV_EMAIL);
+  const existing = await sGet(k);
+  if (!existing || existing.password !== DEV_PASS || existing.role !== "dev") {
+    await sSet(k, {
+      email: DEV_EMAIL.toLowerCase(), username: DEV_USERNAME,
+      password: DEV_PASS, role: "dev", status: "approved",
+      reason: "Site administrator", createdAt: existing?.createdAt || Date.now()
+    });
+  }
+}
+async function findUserByEmail(email) { return await sGet(await userKey(email)); }
+async function listUsers() {
+  const keys = await sList("oi_user_");
+  const users = [];
+  for (const k of keys) { const u = await sGet(k); if (u) users.push(u); }
+  users.sort((a,b) => (a.createdAt||0) - (b.createdAt||0));
+  return users;
+}
+async function listPosts() {
+  const keys = await sList("oi_post_");
+  const posts = [];
+  for (const k of keys) { const p = await sGet(k); if (p) posts.push(p); }
+  posts.sort((a,b) => b.createdAt - a.createdAt);
+  return posts;
+}
+async function savePost(post) { return await sSet("oi_post_" + post.id, post); }
+async function deletePost(id) { await sDel("oi_post_" + id); }
+async function getSiteSettings() {
+  return (await sGet("oi_settings")) || {
+    siteName: "Otaku-Insider Community",
+    tagline: "Anime Inside Information",
+    welcomeText: "Otaku-Insider (OI) is a curated insider feed for anime news, leaks, scoops, and official announcements. All posts come from a single verified source: the site admin. Founded 2026, OI is approval-only — apply to be granted reading access.",
+    requireApproval: true,
+    showStats: true
+  };
+}
+async function saveSiteSettings(s) { await sSet("oi_settings", s); }
+
+function openAuth(mode) {
+  document.getElementById("authModal").classList.add("show");
+  switchAuthTab(mode || "login");
+}
+function closeAuth() { document.getElementById("authModal").classList.remove("show"); }
+function switchAuthTab(mode) {
+  document.querySelectorAll(".modal-tab").forEach(t => t.classList.toggle("active", t.dataset.mode === mode));
+  document.getElementById("loginForm").style.display = mode === "login" ? "block" : "none";
+  document.getElementById("signupForm").style.display = mode === "signup" ? "block" : "none";
+  document.getElementById("authTitle").textContent = mode === "login" ? "Log in" : "Apply for access";
+  document.getElementById("authMsg").innerHTML = "";
+}
+function showAuthMsg(text, kind) {
+  document.getElementById("authMsg").innerHTML = `<div class="notice ${kind}">${escapeHtml(text)}</div>`;
+}
+
+async function doLogin() {
+  const email = document.getElementById("loginEmail").value.trim().toLowerCase();
+  const pass = document.getElementById("loginPass").value;
+  if (!email || !pass) return showAuthMsg("Enter email and password.", "error");
+  if (email === DEV_EMAIL.toLowerCase()) await ensureDevAccount();
+  const u = await findUserByEmail(email);
+  if (!u) return showAuthMsg("No account found with that email.", "error");
+  if (u.password !== pass) return showAuthMsg("Incorrect password.", "error");
+  if (u.status === "pending") return showAuthMsg("Your application is still under review.", "warn");
+  if (u.status === "rejected") return showAuthMsg("Your application was rejected.", "error");
+  session = { email: u.email, username: u.username, role: u.role };
+  sessionStorage.setItem("oi_session", JSON.stringify(session));
+  closeAuth(); refreshHeader(); render();
+}
+
+async function doSignup() {
+  const username = document.getElementById("suUsername").value.trim();
+  const email = document.getElementById("suEmail").value.trim().toLowerCase();
+  const pass = document.getElementById("suPass").value;
+  const reason = document.getElementById("suReason").value.trim();
+  if (!username || !email || !pass) return showAuthMsg("Username, email, and password are required.", "error");
+  if (pass.length < 6) return showAuthMsg("Password must be at least 6 characters.", "error");
+  const existing = await findUserByEmail(email);
+  if (existing) return showAuthMsg("An account with this email already exists.", "error");
+  const settings = await getSiteSettings();
+  const status = settings.requireApproval ? "pending" : "approved";
+  const ok = await sSet(await userKey(email), {
+    email, username, password: pass, role: "member",
+    status, reason, createdAt: Date.now()
+  });
+  if (!ok) return showAuthMsg("Could not save your application. Try again.", "error");
+  showAuthMsg(status === "approved" ? "Account created. You can now log in." : "Application submitted. The admin will review it shortly.", "ok");
+  setTimeout(closeAuth, 1800);
+}
+
+function doLogout() {
+  session = null; sessionStorage.removeItem("oi_session");
+  refreshHeader(); currentPage = "main"; render();
+}
+
+function refreshHeader() {
+  const state = document.getElementById("userState");
+  if (session) {
+    const badge = session.role === "dev" ? `<span class="status-pill dev">DEV</span>` : `<span class="status-pill approved">MEMBER</span>`;
+    state.innerHTML = `Logged in as <strong>${escapeHtml(session.username)}</strong> ${badge}`;
+    document.getElementById("navLogin").style.display = "none";
+    document.getElementById("navSignup").style.display = "none";
+    document.getElementById("navLogout").style.display = "";
+  } else {
+    state.textContent = "Not logged in";
+    document.getElementById("navLogin").style.display = "";
+    document.getElementById("navSignup").style.display = "";
+    document.getElementById("navLogout").style.display = "none";
+  }
+}
+
+document.addEventListener("click", (e) => {
+  const tab = e.target.closest(".tab");
+  if (tab && tab.dataset.page) {
+    currentPage = tab.dataset.page;
+    render();
+    toggleSidebar(false);
+  }
+});
+function setActiveTab() {
+  document.querySelectorAll(".tab").forEach(t => t.classList.toggle("active", t.dataset.page === currentPage));
+}
+
+function toggleSidebar(open) {
+  const sb = document.getElementById("sidebar");
+  const bd = document.getElementById("sbBackdrop");
+  if (open === undefined) open = !sb.classList.contains("open");
+  sb.classList.toggle("open", open);
+  bd.classList.toggle("show", open);
+}
+function toggleAcc(el) {
+  el.classList.toggle("open");
+  const next = el.nextElementSibling;
+  if (next && next.classList.contains("acc-content")) next.classList.toggle("open");
+}
+
+async function render() {
+  setActiveTab();
+  document.getElementById("mainContent").innerHTML = `<div class="loading"><span class="spinner"></span>Loading…</div>`;
+  if (currentPage === "main") return renderMain();
+  if (currentPage === "announcements") return renderAnnouncements();
+  if (currentPage === "settings") return renderSettings();
+  if (currentPage === "discussion") return renderDiscussion();
+  return renderMain();
+}
+
+function singleMascotImage() {
+  return `
+    <div class="single-mascot">
+      <img src="Screenshot_20260510_164736_Brave.jpg" alt="Otaku-Insider Mascot" />
+    </div>
+  `;
+}
+
+async function renderMain() {
+  const settings = await getSiteSettings();
+  const posts = await listPosts();
+  const recentPosts = posts.slice(0, 4);
+  const isDev = session?.role === "dev";
+
+  document.getElementById("mainContent").innerHTML = `
+    <div class="page-title-bar"><h1>${escapeHtml(settings.siteName)}</h1></div>
+    <div class="content-grid">
+      <div>
+        <div class="panel">
+          <div class="panel-header">About Us</div>
+          <div class="panel-body">
+            <div class="about-with-chibi">
+              <div class="text">
+                <p>${escapeHtml(settings.welcomeText)}</p>
+                <p>Apart from physically hosting insider drops in 4 different categories, Otaku-Insider aims to promote the popularity of verified anime news and serve as a hub to connect approved readers with carefully sourced reporting.</p>
+                <p style="font-style:italic; color:var(--ink-soft); font-size:13px;">
+                  Otaku-Insider is not a translation group. The admin curates and decides what runs. Do not ask when the next post will be made. <a href="#">Read More</a>
+                </p>
+              </div>
+              ${singleMascotImage()}
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">Insider Post Categories</div>
+          <div class="big-links">
+            <a href="#" onclick="goToPage('announcements'); return false;">Scoops</a>
+            <a href="#" onclick="goToPage('announcements'); return false;">Production Leaks</a>
+            <a href="#" onclick="goToPage('announcements'); return false;">Official Drops</a>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">News &amp; Announcements</div>
+          <div class="panel-body">
+            ${isDev ? `
+              <div class="compose-bar">
+                <strong style="margin-right:auto;">Dev controls:</strong>
+                <button class="btn small" onclick="goToPage('announcements')">Manage announcements</button>
+                <button class="btn small secondary" onclick="goToPage('settings')">Site settings</button>
+              </div>` : ""}
+            ${recentPosts.length === 0
+              ? `<div class="empty">No posts yet. ${isDev ? "Head to <a href='#' onclick=\"goToPage('announcements'); return false;\">Announcements</a> to write the first one." : "Check back soon."}</div>`
+              : recentPosts.map(renderPostCard).join("")}
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">Disclaimer</div>
+          <div class="panel-body disclaimer-text">
+            <p>Additional Information can be found <a href="#">here</a></p>
+            <p><strong>All materials' copyrights reserved by their respective authors and the associated publishers. Please respect their rights. Posts will be removed upon valid request by copyright holders.</strong></p>
+            <div class="disclaimer-rule">
+              <p>Under Section C of the OI guidelines:</p>
+              <p>Under no circumstances would <em>members</em><strong>(b3)</strong> 1. take full and/or portion of the (insider) posts<strong>(a)</strong> in this site<strong>(0)</strong> and use them<strong>(a)</strong> to engage in any commercial activities such as, but not limited to, <em>rent, sell, print, auction, broadcast</em> etc. 2. claim insider posts<strong>(a)</strong> in this site<strong>(0)</strong> as <em>your<strong>(b3)</strong></em> own products of reporting unless <em>you<strong>(b3)</strong></em> are qualified as defined in <strong>(b2)</strong>.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="rail">
+        <div class="panel">
+          <div class="panel-header">Chat, share and discuss</div>
+          <div class="panel-body">
+            <p style="margin-bottom:6px;">These are the ways we chat between members:</p>
+            <ul>
+              <li>Wiki Talk pages</li>
+              <li>Our IRC channel <a href="#">#Otaku-Insider</a></li>
+              <li>Our <a href="#">Discord server</a></li>
+            </ul>
+            <p style="margin-top:6px;">Come and join us!</p>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-header">Access Status</div>
+          <div class="panel-body">
+            ${session
+              ? `<p>Welcome, <strong>${escapeHtml(session.username)}</strong>.</p>
+                 <p style="margin-top:6px;">Role: ${session.role === "dev" ? '<span class="status-pill dev">DEV</span>' : '<span class="status-pill approved">MEMBER</span>'}</p>`
+              : `<p>You are reading as a guest.</p>
+                 <p style="margin-top:6px;"><a href="#" onclick="openAuth('login'); return false;">Log in</a> · <a href="#" onclick="openAuth('signup'); return false;">Apply</a></p>`}
+          </div>
+        </div>
+        ${settings.showStats ? `
+        <div class="panel">
+          <div class="panel-header">Site Stats</div>
+          <div class="panel-body">
+            <ul style="list-style:none; padding:0; margin:0;">
+              <li>Total posts: <strong>${posts.length}</strong></li>
+              <li>Official drops: <strong>${posts.filter(p=>p.tag==='official').length}</strong></li>
+              <li>Scoops: <strong>${posts.filter(p=>p.tag==='scoop').length}</strong></li>
+              <li>Leaks: <strong>${posts.filter(p=>p.tag==='leak').length}</strong></li>
+            </ul>
+          </div>
+        </div>` : ""}
+        <div class="panel">
+          <div class="panel-header">Alternative Languages</div>
+          <div class="panel-body">
+            <div class="lang-grid">
+              <a href="#">German</a><a href="#">Spanish</a>
+              <a href="#">French</a><a href="#">Vietnamese</a>
+              <a href="#">Russian</a><a href="#">Brazilian Portuguese</a>
+              <a href="#">Italiano</a><a href="#">Polish</a>
+              <a href="#">Romanian</a><a href="#">Hungarian</a>
+              <a href="#">Norwegian</a><a href="#">Korean</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="site-footer">
+      This page was last edited on ${new Date().toLocaleDateString("en-GB", {day:"2-digit", month:"long", year:"numeric"})}.<br/>
+      Content is available under the <a href="#">OI Common Agreement v.0.4.1</a> unless otherwise noted.<br/>
+      <a href="#">Privacy policy</a> · <a href="#">About Otaku-Insider</a> · <a href="#">Disclaimers</a>
+    </div>
+  `;
+}
+
+function renderPostCard(p) {
+  const date = new Date(p.createdAt).toLocaleDateString("en-GB", {day:"2-digit", month:"short", year:"numeric"});
+  const images = (p.images || []).map(src => `<img class="post-image" src="${escapeAttr(src)}" alt=""/>`).join("");
+  return `
+    <div class="sub-panel">
+      <div class="sub-panel-head">
+        <div class="sub-panel-title">${escapeHtml(p.title)} ${tagBadge(p.tag)}</div>
+        <div class="sub-panel-date">${date}</div>
+      </div>
+      <div class="sub-panel-body">${linkify(escapeHtml(p.body))}${images}</div>
+    </div>
+  `;
+}
+
+function tagBadge(t) {
+  if (t === "scoop") return `<span class="tag-badge scoop">SCOOP</span>`;
+  if (t === "leak") return `<span class="tag-badge leak">LEAK</span>`;
+  if (t === "official") return `<span class="tag-badge official">OFFICIAL</span>`;
+  return `<span class="tag-badge">NOTE</span>`;
+}
+
+async function renderAnnouncements() {
+  const isDev = session?.role === "dev";
+  const posts = await listPosts();
+  document.getElementById("mainContent").innerHTML = `
+    <div class="page-title-bar"><h1>Official Announcements &amp; Insider Posts</h1></div>
+    ${!session ? `
+      <div class="panel">
+        <div class="panel-header">Restricted</div>
+        <div class="panel-body">
+          <p>You must be an approved member to view announcements.</p>
+          <p style="margin-top:8px;">
+            <button class="btn" onclick="openAuth('login')">Log in</button>
+            <button class="btn secondary" onclick="openAuth('signup')">Apply for access</button>
+          </p>
+        </div>
+      </div>` : `
+    ${isDev ? renderComposeForm() : ""}
+    <div class="panel">
+      <div class="panel-header">All posts (${posts.length})</div>
+      <div class="panel-body">
+        ${posts.length === 0
+          ? `<div class="empty">${isDev ? "No posts yet — write the first one above." : "No posts yet. Check back soon."}</div>`
+          : posts.map(p => renderPostFull(p, isDev)).join("")}
+      </div>
+    </div>`}
+  `;
+  if (isDev && session) wireComposeForm();
+}
+
+function renderComposeForm() {
+  return `
+    <div class="panel">
+      <div class="panel-header">Compose New Post</div>
+      <div class="panel-body">
+        <div id="composeMsg"></div>
+        <div class="field"><label>Title</label><input type="text" id="postTitle" placeholder="e.g. Studio MAPPA confirms Chainsaw Man Part 2..." /></div>
+        <div class="field"><label>Tag</label>
+          <select id="postTag">
+            <option value="official">Official Drop</option>
+            <option value="scoop">Scoop</option>
+            <option value="leak">Production Leak</option>
+            <option value="note">Note</option>
+          </select>
+        </div>
+        <div class="field"><label>Body</label><textarea id="postBody" placeholder="Share the insider info here..."></textarea></div>
+        <div class="field">
+          <label>Banner images (added below your text, in order)</label>
+          <input type="file" id="postImages" accept="image/*" multiple />
+          <div class="image-preview-list" id="imagePreviewList"></div>
+        </div>
+        <button class="btn" onclick="submitPost()">Publish post</button>
+        <button class="btn secondary" onclick="clearCompose()">Clear</button>
+      </div>
+    </div>
+  `;
+}
+
+function wireComposeForm() {
+  const input = document.getElementById("postImages");
+  if (!input) return;
+  input.addEventListener("change", async (e) => {
+    const files = Array.from(e.target.files || []);
+    for (const f of files) { const dataUrl = await fileToDataUrl(f); pendingImages.push(dataUrl); }
+    renderImagePreviews();
+    input.value = "";
+  });
+}
+function renderImagePreviews() {
+  const c = document.getElementById("imagePreviewList");
+  if (!c) return;
+  c.innerHTML = pendingImages.map((src, i) =>
+    `<div class="ip-item"><img src="${escapeAttr(src)}"/><div class="ip-x" onclick="removePendingImg(${i})">×</div></div>`
+  ).join("");
+}
+function removePendingImg(i) { pendingImages.splice(i, 1); renderImagePreviews(); }
+function clearCompose() {
+  const t = document.getElementById("postTitle"); if (t) t.value = "";
+  const b = document.getElementById("postBody"); if (b) b.value = "";
+  const tg = document.getElementById("postTag"); if (tg) tg.value = "official";
+  pendingImages = [];
+  renderImagePreviews();
+}
+function fileToDataUrl(file) {
+  return new Promise((res, rej) => {
+    const r = new FileReader();
+    r.onload = () => res(r.result);
+    r.onerror = rej;
+    r.readAsDataURL(file);
+  });
+}
+
+async function submitPost() {
+  if (session?.role !== "dev") return;
+  const title = document.getElementById("postTitle").value.trim();
+  const body = document.getElementById("postBody").value.trim();
+  const tag = document.getElementById("postTag").value;
+  const msg = document.getElementById("composeMsg");
+  if (!title || !body) {
+    msg.innerHTML = `<div class="notice error">Title and body are required.</div>`;
+    return;
+  }
+  const post = {
+    id: Date.now() + "_" + Math.random().toString(36).slice(2,7),
+    title, body, tag, images: pendingImages.slice(),
+    author: session.username, createdAt: Date.now()
+  };
+  const ok = await savePost(post);
+  if (ok) {
+    msg.innerHTML = `<div class="notice ok">Post published.</div>`;
+    clearCompose();
+    setTimeout(render, 700);
+  } else {
+    msg.innerHTML = `<div class="notice error">Failed to publish (post may be too large — try fewer or smaller images).</div>`;
+  }
+}
+
+function renderPostFull(p, isDev) {
+  const date = new Date(p.createdAt).toLocaleString("en-GB", {day:"2-digit", month:"short", year:"numeric", hour:"2-digit", minute:"2-digit"});
+  const images = (p.images || []).map(src => `<img class="post-image" src="${escapeAttr(src)}" alt=""/>`).join("");
+  const devActions = isDev
+    ? `<div style="margin-top:10px;"><button class="btn small danger" onclick="confirmDeletePost('${p.id}')">Delete</button></div>`
+    : "";
+  return `
+    <div class="sub-panel">
+      <div class="sub-panel-head">
+        <div class="sub-panel-title">${escapeHtml(p.title)} ${tagBadge(p.tag)}</div>
+        <div class="sub-panel-date">${date}</div>
+      </div>
+      <div class="sub-panel-body">${linkify(escapeHtml(p.body))}${images}${devActions}</div>
+    </div>
+  `;
+}
+
+async function confirmDeletePost(id) {
+  if (!confirm("Delete this post permanently?")) return;
+  await deletePost(id);
+  render();
+}
+
+async function renderSettings() {
+  const isDev = session?.role === "dev";
+  document.getElementById("mainContent").innerHTML = `
+    <div class="page-title-bar"><h1>Settings</h1></div>
+    ${!session ? `
+      <div class="panel">
+        <div class="panel-header">Restricted</div>
+        <div class="panel-body">
+          <p>Log in to access settings.</p>
+          <p style="margin-top:8px;"><button class="btn" onclick="openAuth('login')">Log in</button></p>
+        </div>
+      </div>
+    ` : `
+    <div class="panel">
+      <div class="panel-header">Account</div>
+      <div class="panel-body">
+        <div class="settings-row"><div><div class="settings-row-label">Username</div><div class="settings-row-desc">${escapeHtml(session.username)}</div></div></div>
+        <div class="settings-row"><div><div class="settings-row-label">Email</div><div class="settings-row-desc">${escapeHtml(session.email)}</div></div></div>
+        <div class="settings-row"><div><div class="settings-row-label">Role</div><div class="settings-row-desc">${session.role === "dev" ? "Site administrator (DEV)" : "Approved member"}</div></div></div>
+        <div class="settings-row">
+          <div><div class="settings-row-label">Sign out</div><div class="settings-row-desc">End your session on this device.</div></div>
+          <button class="btn secondary" onclick="doLogout()">Log out</button>
+        </div>
+      </div>
+    </div>
+    ${isDev ? await renderDevSettings() : ""}
+    `}
+  `;
+}
+
+async function renderDevSettings() {
+  const settings = await getSiteSettings();
+  const users = await listUsers();
+  const pending = users.filter(u => u.status === "pending");
+  return `
+    <div class="panel">
+      <div class="panel-header">Pending applications (${pending.length})</div>
+      <div class="panel-body">
+        ${pending.length === 0
+          ? `<div class="empty">No pending applications.</div>`
+          : `<div class="table-wrap"><table class="admin-table">
+              <thead><tr><th>Username</th><th>Email</th><th>Reason</th><th>Submitted</th><th>Actions</th></tr></thead>
+              <tbody>
+              ${pending.map(u => `
+                <tr>
+                  <td>${escapeHtml(u.username)}</td>
+                  <td>${escapeHtml(u.email)}</td>
+                  <td style="max-width:240px;">${escapeHtml(u.reason || "—")}</td>
+                  <td><span class="sub-panel-date">${new Date(u.createdAt).toLocaleDateString("en-GB")}</span></td>
+                  <td class="actions">
+                    <button class="btn small" onclick="setUserStatus('${escapeAttr(u.email)}','approved')">Approve</button>
+                    <button class="btn small danger" onclick="setUserStatus('${escapeAttr(u.email)}','rejected')">Reject</button>
+                  </td>
+                </tr>`).join("")}
+              </tbody>
+            </table></div>`}
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-header">All members (${users.length})</div>
+      <div class="panel-body">
+        <div class="table-wrap"><table class="admin-table">
+          <thead><tr><th>Username</th><th>Email</th><th>Status</th><th>Joined</th><th>Actions</th></tr></thead>
+          <tbody>
+          ${users.map(u => `
+            <tr>
+              <td>${escapeHtml(u.username)}</td>
+              <td>${escapeHtml(u.email)}</td>
+              <td><span class="status-pill ${u.role === 'dev' ? 'dev' : u.status}">${u.role === 'dev' ? 'DEV' : u.status.toUpperCase()}</span></td>
+              <td><span class="sub-panel-date">${new Date(u.createdAt).toLocaleDateString("en-GB")}</span></td>
+              <td class="actions">
+                ${u.role === "dev" ? "—" : `
+                  <button class="btn small" onclick="setUserStatus('${escapeAttr(u.email)}','approved')">Approve</button>
+                  <button class="btn small danger" onclick="setUserStatus('${escapeAttr(u.email)}','rejected')">Reject</button>
+                  <button class="btn small secondary" onclick="removeUser('${escapeAttr(u.email)}')">Remove</button>
+                `}
+              </td>
+            </tr>`).join("")}
+          </tbody>
+        </table></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-header">Site identity</div>
+      <div class="panel-body">
+        <div id="siteSettingsMsg"></div>
+        <div class="field"><label>Site name</label><input type="text" id="setSiteName" value="${escapeAttr(settings.siteName)}"/></div>
+        <div class="field"><label>Tagline</label><input type="text" id="setTagline" value="${escapeAttr(settings.tagline)}"/></div>
+        <div class="field"><label>Welcome paragraph (shown on Main Page)</label><textarea id="setWelcome">${escapeHtml(settings.welcomeText)}</textarea></div>
+        <div class="settings-row">
+          <div><div class="settings-row-label">Show site stats</div><div class="settings-row-desc">Display post counts in the right rail.</div></div>
+          <div class="toggle ${settings.showStats ? "on" : ""}" id="togStats" onclick="this.classList.toggle('on')"></div>
+        </div>
+        <div class="settings-row">
+          <div><div class="settings-row-label">Require approval for new sign-ups</div><div class="settings-row-desc">When off, new accounts are auto-approved (not recommended).</div></div>
+          <div class="toggle ${settings.requireApproval ? "on" : ""}" id="togApprove" onclick="this.classList.toggle('on')"></div>
+        </div>
+        <button class="btn" onclick="saveAllSettings()" style="margin-top:10px;">Save settings</button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-header">Danger zone</div>
+      <div class="panel-body">
+        <div class="settings-row">
+          <div><div class="settings-row-label">Wipe all posts</div><div class="settings-row-desc">Deletes every announcement permanently.</div></div>
+          <button class="btn danger" onclick="wipeAllPosts()">Wipe posts</button>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+async function setUserStatus(email, status) {
+  const u = await findUserByEmail(email);
+  if (!u || u.role === "dev") return;
+  u.status = status;
+  await sSet(await userKey(email), u);
+  render();
+}
+async function removeUser(email) {
+  if (!confirm("Remove this user permanently?")) return;
+  await sDel(await userKey(email));
+  render();
+}
+async function saveAllSettings() {
+  const s = await getSiteSettings();
+  s.siteName = document.getElementById("setSiteName").value.trim() || "Otaku-Insider Community";
+  s.tagline = document.getElementById("setTagline").value.trim() || "Anime Inside Information";
+  s.welcomeText = document.getElementById("setWelcome").value.trim();
+  s.showStats = document.getElementById("togStats").classList.contains("on");
+  s.requireApproval = document.getElementById("togApprove").classList.contains("on");
+  await saveSiteSettings(s);
+  document.getElementById("siteSettingsMsg").innerHTML = `<div class="notice ok">Settings saved.</div>`;
+  setTimeout(render, 900);
+}
+async function wipeAllPosts() {
+  if (!confirm("This will delete every post. Continue?")) return;
+  const keys = await sList("oi_post_");
+  for (const k of keys) await sDel(k);
+  render();
+}
+
+async function renderDiscussion() {
+  document.getElementById("mainContent").innerHTML = `
+    <div class="page-title-bar"><h1>Discussion</h1></div>
+    <div class="panel">
+      <div class="panel-header">Members-only thread</div>
+      <div class="panel-body">
+        ${session
+          ? `<p>Discussion threads are read-only here — only the admin posts. Reactions and member comments are reserved for the Discord.</p>`
+          : `<p>You must be logged in to view discussion.</p>
+             <p style="margin-top:8px;"><button class="btn" onclick="openAuth('login')">Log in</button></p>`}
+      </div>
+    </div>
+  `;
+}
+
+function goToPage(p) { currentPage = p; render(); toggleSidebar(false); }
+function doSearch() {
+  const q = document.getElementById("searchInput").value.trim().toLowerCase();
+  if (!q) return;
+  alert("Search isn't wired to a backend in this build, but '" + q + "' would query posts here.");
+}
+
+function escapeHtml(s) {
+  if (s == null) return "";
+  return String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+}
+function escapeAttr(s) { return escapeHtml(s); }
+function linkify(s) {
+  return s.replace(/https?:\/\/[^\s<]+/g, m => `<a href="${m}" target="_blank" rel="noopener">${m}</a>`)
+          .replace(/\n/g, "<br>");
+}
+
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Enter" && document.getElementById("authModal").classList.contains("show")) {
+    if (document.getElementById("loginForm").style.display !== "none") doLogin();
+    else doSignup();
+  }
+});
+
+(async function init() {
+  try {
+    await ensureDevAccount();
+    refreshHeader();
+    render();
+  } catch (e) {
+    document.getElementById("mainContent").innerHTML =
+      `<div class="notice error">Failed to initialize: ${escapeHtml(e.message || String(e))}</div>`;
+  }
+})();
+</script>
+</body>
+</html>
